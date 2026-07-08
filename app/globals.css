@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-ivory text-charcoal antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold/25 text-ink;
+  }
+}
+
+@layer components {
+  .container-content {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-luxe text-gold-dark;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-charcoal px-7 py-3.5 text-sm font-medium text-ivory transition-all duration-300 hover:bg-ink hover:shadow-lift hover:ring-1 hover:ring-gold/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-linen bg-transparent px-7 py-3.5 text-sm font-medium text-charcoal transition-all duration-300 hover:border-gold/50 hover:bg-cream hover:shadow-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+  }
+
+  .card-premium {
+    @apply rounded-2xl border border-linen bg-cream shadow-soft transition-all duration-300;
+  }
+
+  .card-premium-hover {
+    @apply hover:-translate-y-1 hover:border-gold/40 hover:shadow-lift;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-charcoal;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-linen bg-white px-4 py-3 text-sm text-charcoal placeholder:text-stone-400 transition-colors focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20;
+  }
+
+  .chip-option {
+    @apply cursor-pointer rounded-full border border-linen bg-white px-4 py-2.5 text-sm text-charcoal transition-all duration-200 hover:border-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+  }
+
+  .chip-option-active {
+    @apply border-charcoal bg-charcoal text-ivory hover:border-charcoal;
+  }
+}
