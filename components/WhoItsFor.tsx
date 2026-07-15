@@ -1,52 +1,48 @@
 "use client";
 
-import {
-  Clapperboard,
-  Briefcase,
-  Gem,
-  GraduationCap,
-  Store,
-  UserRound,
-  ShoppingBag,
-  Lightbulb,
-} from "lucide-react";
+import { Check, X } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 import SectionHeading from "./SectionHeading";
 import PremiumCard from "./PremiumCard";
-
-const PERSONAS = [
-  { icon: Clapperboard, label: "Creators launching paid products" },
-  { icon: Briefcase, label: "Service providers and consultants" },
-  { icon: Gem, label: "Boutique brands" },
-  { icon: GraduationCap, label: "Coaches and educators" },
-  { icon: Store, label: "Local businesses" },
-  { icon: UserRound, label: "Personal brands" },
-  { icon: ShoppingBag, label: "Homegrown product businesses" },
-  { icon: Lightbulb, label: "Anyone with a business idea that needs a real first version" },
-];
+import { IDEAL_CUSTOMER, NOT_FOR } from "@/lib/constants";
 
 export default function WhoItsFor() {
   return (
     <SectionWrapper className="bg-cream">
       <SectionHeading
         eyebrow="Who it's for"
-        title="For anyone ready to stop waiting and start looking serious."
-        copy="For the people ready to begin — whatever you sell, wherever you are starting from."
+        title="Built for founders who want it handled, not managed."
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {PERSONAS.map((persona) => (
-          <PremiumCard
-            key={persona.label}
-            className="flex items-center gap-4 !bg-white !p-5"
-          >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand">
-              <persona.icon className="h-5 w-5 text-charcoal" aria-hidden />
-            </span>
-            <p className="text-sm font-medium leading-snug text-charcoal">
-              {persona.label}
-            </p>
-          </PremiumCard>
-        ))}
+      <div className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
+        <PremiumCard className="!bg-white" hover={false}>
+          <p className="eyebrow mb-4 !text-gold-dark">Ideal customer</p>
+          <ul className="space-y-3">
+            {IDEAL_CUSTOMER.map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                <Check
+                  className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark"
+                  aria-hidden
+                />
+                <span className="text-sm text-charcoal">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </PremiumCard>
+
+        <PremiumCard className="!bg-white" hover={false}>
+          <p className="eyebrow mb-4 !text-stone-400">Not for</p>
+          <ul className="space-y-3">
+            {NOT_FOR.map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                <X
+                  className="mt-0.5 h-4 w-4 shrink-0 text-stone-400"
+                  aria-hidden
+                />
+                <span className="text-sm text-stone-500">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </PremiumCard>
       </div>
     </SectionWrapper>
   );

@@ -1,167 +1,121 @@
 /**
- * Dynamic quote builder pricing. Client-side estimate only — the final quote
- * is always confirmed after a real conversation.
+ * Aedifactor Launch™ pricing — mirrors the Product Bible's Recommended
+ * Pricing table exactly. One core product, a fixed add-on menu, and an
+ * optional monthly Care Plan. Client-side estimate only.
  */
 
-export const BASE_PRICE = 25_000;
-export const BASE_LABEL = "Basic landing page / intro page";
-export const EXTRA_PAGE_PRICE = 8_000;
-export const MAX_EXTRA_PAGES = 8;
+export const BASE_PRODUCT = {
+  label: "Aedifactor Launch™",
+  price: 59_000,
+  timeline: "~14 days",
+} as const;
 
-export interface QuoteFeature {
+export const EXTRA_LANDING_PAGE_PRICE = 7_500;
+export const MAX_EXTRA_PAGES = 6;
+
+export interface AddOn {
   id: string;
   label: string;
-  price: number;
-  description: string;
-  /** Included when the visitor picks "help me do everything". */
-  doEverything?: boolean;
-  /** Selecting this flags the quote as needing a custom conversation. */
-  custom?: boolean;
+  purpose: string;
+  price: number | null; // null = priced on request
 }
 
-export const FEATURES: QuoteFeature[] = [
+export const ADD_ONS: AddOn[] = [
+  { id: "brand-kit", label: "Brand Kit", purpose: "Identity", price: 25_000 },
+  { id: "ai-chatbot", label: "AI Chatbot", purpose: "Support", price: 15_000 },
+  { id: "booking", label: "Booking", purpose: "Appointments", price: 10_000 },
   {
-    id: "copywriting",
-    label: "Research-backed copywriting",
-    price: 15_000,
-    description:
-      "Messaging shaped around your customer and the psychology behind why people buy.",
-    doEverything: true,
+    id: "payment-gateway",
+    label: "Payment Gateway",
+    purpose: "Online payments",
+    price: 10_000,
   },
   {
-    id: "brand-direction",
-    label: "Brand direction",
-    price: 15_000,
-    description:
-      "Visual direction, tone, and design choices that make your business feel premium.",
-    doEverything: true,
-  },
-  {
-    id: "offer-structure",
-    label: "Offer / product structure",
+    id: "priority-delivery",
+    label: "Priority Delivery",
+    purpose: "Faster launch",
     price: 20_000,
-    description:
-      "We package what you sell so people instantly understand it.",
-    doEverything: true,
   },
   {
-    id: "booking-contact",
-    label: "Booking / contact setup",
-    price: 7_500,
-    description: "Clear ways for people to reach you, book you, or enquire.",
-    doEverything: true,
+    id: "multilingual",
+    label: "Multilingual",
+    purpose: "Additional languages",
+    price: null,
   },
   {
-    id: "whatsapp-cta",
-    label: "WhatsApp CTA / contact setup",
-    price: 5_000,
-    description: "Click-to-chat buttons and simple WhatsApp contact paths.",
-    doEverything: true,
-  },
-  {
-    id: "payment-direction",
-    label: "Payment / product direction",
-    price: 10_000,
-    description:
-      "Guidance on the cleanest way to take payments or deliver your product.",
-  },
-  {
-    id: "launch-assets",
-    label: "Basic launch assets",
-    price: 15_000,
-    description:
-      "The essentials you need to announce and share your business.",
-    doEverything: true,
-  },
-  {
-    id: "partner-referrals",
-    label: "Partner referral coordination",
-    price: 10_000,
-    description:
-      "For needs outside our scope, we connect you with trusted partners.",
-  },
-  {
-    id: "priority-sprint",
-    label: "Priority 7-day sprint",
-    price: 20_000,
-    description: "Your build jumps the queue and ships in one focused week.",
-  },
-  {
-    id: "custom-section",
-    label: "Custom section design",
-    price: 10_000,
-    description: "A bespoke section designed specifically for your business.",
-  },
-  {
-    id: "advanced-custom",
-    label: "Advanced custom request",
-    price: 25_000,
-    description:
-      "Something more complex? We scope it properly and quote it fairly.",
-    custom: true,
+    id: "major-revision-pack",
+    label: "Major Revision Pack",
+    purpose: "Large scope changes",
+    price: 12_500,
   },
 ];
 
-export const DO_EVERYTHING_FEATURE_IDS = FEATURES.filter(
-  (f) => f.doEverything
-).map((f) => f.id);
+export const CARE_PLAN = {
+  label: "Care Plan",
+  price: 3_900,
+  cadence: "/month",
+  includes: [
+    "Hosting",
+    "SSL",
+    "Security",
+    "Backups",
+    "Monitoring",
+    "Reasonable content updates",
+    "Technical support",
+  ],
+} as const;
 
 export function formatINR(amount: number): string {
   return `₹${amount.toLocaleString("en-IN")}`;
 }
 
-export interface QuoteEstimate {
+export interface OrderEstimate {
   total: number;
   headline: string;
-  customRecommended: boolean;
-  lineItems: { label: string; price: number }[];
+  requiresCustomQuote: boolean;
+  lineItems: { label: string; price: number | null }[];
 }
 
-export function calculateQuote(
-  selectedIds: string[],
-  extraPages: number
-): QuoteEstimate {
-  const lineItems: { label: string; price: number }[] = [
-    { label: BASE_LABEL, price: BASE_PRICE },
+export function calculateOrder(
+  selectedAddonIds: string[],
+  extraPages: number,
+  carePlan: boolean
+): OrderEstimate {
+  const lineItems: { label: string; price: number | null }[] = [
+    { label: BASE_PRODUCT.label, price: BASE_PRODUCT.price },
   ];
 
-  if (extraPages > 0) {
-    lineItems.push({
-      label: `Extra website page${extraPages > 1 ? "s" : ""} × ${extraPages}`,
-      price: extraPages * EXTRA_PAGE_PRICE,
-    });
-  }
+  let requiresCustomQuote = false;
 
-  let customRecommended = false;
-  for (const feature of FEATURES) {
-    if (selectedIds.includes(feature.id)) {
-      lineItems.push({ label: feature.label, price: feature.price });
-      if (feature.custom) customRecommended = true;
+  for (const addOn of ADD_ONS) {
+    if (selectedAddonIds.includes(addOn.id)) {
+      lineItems.push({ label: addOn.label, price: addOn.price });
+      if (addOn.price === null) requiresCustomQuote = true;
     }
   }
 
-  const total = lineItems.reduce((sum, item) => sum + item.price, 0);
+  if (extraPages > 0) {
+    lineItems.push({
+      label: `Extra landing page${extraPages > 1 ? "s" : ""} × ${extraPages}`,
+      price: extraPages * EXTRA_LANDING_PAGE_PRICE,
+    });
+  }
 
-  const headline = customRecommended
-    ? "Custom quote recommended"
-    : selectedIds.length === 0 && extraPages === 0
-      ? `Estimated starting quote: ${formatINR(total)}`
-      : `Estimated quote: ${formatINR(total)}`;
+  if (carePlan) {
+    lineItems.push({
+      label: `${CARE_PLAN.label} (from month 1)`,
+      price: CARE_PLAN.price,
+    });
+  }
 
-  return { total, headline, customRecommended, lineItems };
-}
+  const total = lineItems.reduce(
+    (sum, item) => sum + (item.price ?? 0),
+    0
+  );
 
-// ---------------------------------------------------------------------------
-// "I don’t know what I need" — cross-component trigger. The hero and final
-// CTA fire this; the quote builder listens and activates the full
-// done-for-you path.
-// ---------------------------------------------------------------------------
-export const DO_EVERYTHING_EVENT = "aedifactor:do-everything";
+  const headline = requiresCustomQuote
+    ? `From ${formatINR(total)} + custom quote`
+    : `Estimated total: ${formatINR(total)}`;
 
-export function requestDoEverything(): void {
-  if (typeof window === "undefined") return;
-  document
-    .getElementById("quote")
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  window.dispatchEvent(new Event(DO_EVERYTHING_EVENT));
+  return { total, headline, requiresCustomQuote, lineItems };
 }

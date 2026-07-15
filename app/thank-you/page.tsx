@@ -21,9 +21,8 @@ export default function ThankYouPage() {
           Thank you. Your launch just moved closer.
         </h1>
         <p className="mt-4 text-stone-600">
-          We’ll review your details and suggest the cleanest way to get your
-          business online — usually within one working day. Keep an eye on
-          your WhatsApp and email.
+          We’ll review your details and follow up to begin onboarding —
+          usually within 72 hours. Keep an eye on your WhatsApp and email.
         </p>
         <Link
           href="/"

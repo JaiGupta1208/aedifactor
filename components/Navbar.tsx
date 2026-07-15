@@ -20,7 +20,7 @@ export default function Navbar() {
   }, []);
 
   const handleCta = () => {
-    trackEvent("cta_click", { location: "navbar", label: "Get quote" });
+    trackEvent("cta_click", { location: "navbar", label: "Start your launch" });
     setOpen(false);
   };
 
@@ -29,7 +29,7 @@ export default function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled
-          ? "border-b border-linen/80 bg-ivory/90 shadow-soft backdrop-blur-md"
+          ? "border-b border-white/50 bg-ivory/60 shadow-soft backdrop-blur-xl"
           : "bg-transparent"
       )}
     >
@@ -55,8 +55,8 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a href="#quote" onClick={handleCta} className="btn-primary !px-6 !py-2.5">
-            Get quote
+          <a href="#start" onClick={handleCta} className="btn-primary !px-6 !py-2.5">
+            Start your launch
           </a>
         </div>
 
@@ -92,11 +92,11 @@ export default function Navbar() {
                 </a>
               ))}
               <a
-                href="#quote"
+                href="#start"
                 onClick={handleCta}
                 className="btn-primary mt-3 w-full"
               >
-                Get quote
+                Start your launch
               </a>
             </div>
           </motion.div>

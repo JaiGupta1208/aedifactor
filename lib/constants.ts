@@ -1,21 +1,15 @@
 /**
- * Site-wide editable content. Marketing copy, nav, testimonials and social
- * proof all live here so the site can be updated without touching components.
+ * Site-wide editable content, aligned to the Aedifactor Product Bible v1.0.
  */
 
 // ---------------------------------------------------------------------------
 // Social proof metric
 // ---------------------------------------------------------------------------
-// Only display a customer-count claim if you have a real proof source.
-// Toggle via NEXT_PUBLIC_SHOW_CUSTOMER_METRIC=true in .env, then set the
-// metric text below.
 export const SHOW_CUSTOMER_METRIC =
   process.env.NEXT_PUBLIC_SHOW_CUSTOMER_METRIC === "true";
 
-// Displayed when SHOW_CUSTOMER_METRIC is true. Do not enable without proof.
 export const CUSTOMER_METRIC = "1000+ customers served";
 
-// Displayed by default (no unverifiable claims).
 export const DEFAULT_PROOF_LINE =
   "Built for ambitious founders, creators, and growing businesses.";
 
@@ -28,9 +22,10 @@ export const SOCIAL_PROOF_LINE = SHOW_CUSTOMER_METRIC
 // ---------------------------------------------------------------------------
 export const BRAND = {
   name: "aedifactor",
-  tagline: "You do the work that actually matters. We’ll handle the boring bit.",
+  product: "Aedifactor Launch™",
+  tagline: "We don’t build websites. We launch businesses.",
   subline:
-    "aedifactor turns your idea, service, or product into a premium website and launch-ready business presence in one focused week.",
+    "Aedifactor Launch™ turns your business into a professional, launch-ready website in about 14 days. Explain it once. We handle the rest.",
 } as const;
 
 // Footer contact placeholders — replace with real details before launch.
@@ -43,14 +38,76 @@ export const CONTACT = {
 // Navigation
 // ---------------------------------------------------------------------------
 export const NAV_LINKS = [
-  { label: "What we handle", href: "#what-we-handle" },
+  { label: "What's included", href: "#included" },
   { label: "How it works", href: "#how-it-works" },
-  { label: "Quote", href: "#quote" },
-  { label: "Testimonials", href: "#testimonials" },
+  { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ] as const;
 
-export const QUOTE_SECTION_ID = "quote";
+export const QUOTE_SECTION_ID = "start";
+
+// ---------------------------------------------------------------------------
+// Core philosophy — from the Product Bible
+// ---------------------------------------------------------------------------
+export const CORE_PHILOSOPHY = [
+  "One core product.",
+  "Customers explain their business once.",
+  "We make the design decisions.",
+  "Fast is a feature.",
+  "Beautiful is the minimum.",
+  "Done beats perfect.",
+  "Automation first.",
+] as const;
+
+// ---------------------------------------------------------------------------
+// What's included in every launch
+// ---------------------------------------------------------------------------
+export const INCLUDED_ITEMS = [
+  "Responsive website",
+  "Mobile optimization",
+  "Professional copy",
+  "Modern UI/UX",
+  "Contact forms",
+  "Domain connection",
+  "Managed hosting",
+  "SSL",
+  "Business email setup",
+  "Search Engine Ready setup",
+  "Analytics",
+  "Launch",
+  "Credentials",
+  "Launch guide",
+  "One structured revision",
+] as const;
+
+// ---------------------------------------------------------------------------
+// Ideal customer / not for
+// ---------------------------------------------------------------------------
+export const IDEAL_CUSTOMER = [
+  "Busy entrepreneurs and SMBs",
+  "People wanting a done-for-you online presence",
+  "Customers who value speed over endless customization",
+] as const;
+
+export const NOT_FOR = [
+  "Enterprise software",
+  "Unlimited revisions",
+  "Daily meetings",
+  "Open-ended consulting",
+  "Complex custom applications",
+] as const;
+
+// ---------------------------------------------------------------------------
+// What we don't do
+// ---------------------------------------------------------------------------
+export const WHAT_WE_DONT_DO = [
+  "Unlimited revisions",
+  "Advertising management",
+  "Social media management",
+  "SEO retainers",
+  "WhatsApp project management",
+  "Guarantee rankings, leads, or revenue",
+] as const;
 
 // ---------------------------------------------------------------------------
 // Testimonials
@@ -73,7 +130,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "The biggest relief was not having to explain things to five different people. The copy, design, and setup came together in one clean process.",
+      "This was the easiest investment I’ve made. I explained my business once and two weeks later I had a site I was proud to send people.",
     name: "Rhea S.",
     role: "Coach and creator",
   },

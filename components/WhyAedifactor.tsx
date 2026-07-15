@@ -1,6 +1,6 @@
 "use client";
 
-import { Wand2, Brain, Feather, SlidersHorizontal } from "lucide-react";
+import { Wand2, Timer, Feather, Cpu } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 import SectionHeading from "./SectionHeading";
 import PremiumCard from "./PremiumCard";
@@ -8,23 +8,23 @@ import PremiumCard from "./PremiumCard";
 const DIFFERENTIATORS = [
   {
     icon: Wand2,
-    title: "Done-for-you execution",
-    copy: "We handle the structure, copy, website, and setup details.",
+    title: "Done-for-you, not managed by you",
+    copy: "We make the design decisions. You explain your business once — not five times to five different people.",
   },
   {
-    icon: Brain,
-    title: "Research-backed copy",
-    copy: "Your messaging is shaped around customer psychology, not random pretty words.",
+    icon: Timer,
+    title: "Fast is a feature",
+    copy: "Onboarding completes within 72 hours and your timeline starts immediately after. Launch-ready in about 14 days.",
   },
   {
     icon: Feather,
-    title: "Premium without the agency drag",
-    copy: "A focused sprint instead of months of back-and-forth.",
+    title: "Beautiful is the minimum",
+    copy: "Done beats perfect — but done still means professional, modern, and ready to show the world.",
   },
   {
-    icon: SlidersHorizontal,
-    title: "Flexible scope",
-    copy: "Start small or choose the full “help me do everything” path.",
+    icon: Cpu,
+    title: "Automation first",
+    copy: "AI performs most of the production. A human handles quality assurance and every edge case.",
   },
 ];
 
@@ -32,9 +32,9 @@ export default function WhyAedifactor() {
   return (
     <SectionWrapper className="bg-cream">
       <SectionHeading
-        eyebrow="Why aedifactor"
-        title="Because the boring bit is usually what stops people."
-        copy="Most people do not fail to launch because they lack ideas. They get stuck because the setup work becomes too much: the pages, copy, structure, design, buttons, tools, and tiny decisions. aedifactor handles that layer so you can focus on your product, your customers, and the work only you can do."
+        eyebrow="North star"
+        title="We don’t build websites. We launch businesses."
+        copy="Every decision we make should save you time, reduce your stress, and get you online faster."
       />
       <div className="grid gap-5 sm:grid-cols-2">
         {DIFFERENTIATORS.map((item) => (

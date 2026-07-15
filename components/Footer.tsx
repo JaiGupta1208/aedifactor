@@ -3,8 +3,9 @@ import { Mail, MessageCircle } from "lucide-react";
 import { BRAND, CONTACT } from "@/lib/constants";
 
 const FOOTER_LINKS = [
-  { label: "What we handle", href: "#what-we-handle" },
-  { label: "Quote", href: "#quote" },
+  { label: "What's included", href: "#included" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Start your launch", href: "#start" },
   { label: "FAQ", href: "#faq" },
 ];
 
@@ -21,7 +22,7 @@ export default function Footer() {
             <span className="text-gold">.</span>
           </Link>
           <p className="mt-2 max-w-xs text-xs leading-relaxed text-stone-500">
-            Premium websites and done-for-you business setup.
+            Aedifactor Launch™ — a done-for-you business launch service.
           </p>
         </div>
 
@@ -60,7 +61,7 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </p>
-          <p>You build the business. We’ll handle the boring bit.</p>
+          <p>We don’t build websites. We launch businesses.</p>
         </div>
       </div>
     </footer>

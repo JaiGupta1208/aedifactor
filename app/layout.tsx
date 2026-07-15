@@ -15,34 +15,32 @@ const sans = Inter({
 });
 
 export const metadata: Metadata = {
-  title:
-    "aedifactor | Premium Websites & Done-For-You Business Setup",
+  title: "aedifactor | Aedifactor Launch™ — Done-For-You Business Websites",
   description:
-    "aedifactor turns your idea, service, or product into a premium website and launch-ready business presence in one focused week. Research-backed copy, thoughtful design, done-for-you setup.",
+    "Aedifactor Launch™ turns your business into a professional, launch-ready website in about 14 days. Explain it once — we handle the rest. Starting at ₹59,000.",
   keywords: [
     "website design India",
     "landing page India",
     "done-for-you business setup",
     "premium website design",
-    "business setup studio",
+    "productized website service",
     "startup website India",
-    "personal brand website",
+    "business launch website",
     "website studio India",
   ],
   openGraph: {
-    title:
-      "aedifactor — You do the work that actually matters. We’ll handle the boring bit.",
+    title: "aedifactor — We don’t build websites. We launch businesses.",
     description:
-      "Premium websites and done-for-you business setup, live in one focused week.",
+      "Aedifactor Launch™: a professional, launch-ready website in about 14 days.",
     type: "website",
     locale: "en_IN",
     siteName: "aedifactor",
   },
   twitter: {
     card: "summary_large_image",
-    title: "aedifactor — Premium websites & done-for-you business setup",
+    title: "aedifactor — Aedifactor Launch™",
     description:
-      "Your idea, turned into a polished online presence in one focused week.",
+      "Your business, turned into a launch-ready website in about 14 days.",
   },
 };
 

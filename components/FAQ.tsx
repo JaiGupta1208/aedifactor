@@ -6,39 +6,40 @@ import { Plus } from "lucide-react";
 import SectionWrapper from "./SectionWrapper";
 import SectionHeading from "./SectionHeading";
 import { cn } from "@/lib/utils";
+import { BASE_PRODUCT, CARE_PLAN, formatINR } from "@/lib/quoteLogic";
 
 const FAQS = [
   {
-    q: "Do I need to know exactly what I want?",
-    a: "No. Many clients come in with a rough idea. The quote process helps us understand whether you need only a simple website or a full done-for-you setup.",
+    q: "What exactly is Aedifactor Launch™?",
+    a: `A productized business launch service. You explain your business once, upload your assets once, and we deliver a professional, launch-ready website in about 14 days — starting at ${formatINR(BASE_PRODUCT.price)}.`,
   },
   {
-    q: "What does custom pricing mean?",
-    a: "Your quote depends on what you want handled: number of pages, copywriting, brand direction, offer structure, booking/contact setup, launch materials, timeline, and custom requirements.",
+    q: "How fast is onboarding?",
+    a: "Onboarding is completed within 72 hours of getting started. Your build timeline only starts once onboarding is complete.",
   },
   {
-    q: "Can you build everything in one week?",
-    a: "Clearly scoped websites and launch-ready pages can usually be completed in one focused week. Larger or more custom builds may need more time.",
+    q: "How many revisions are included?",
+    a: "One structured revision is included — minor copy, factual, image, colour, and layout refinements. Larger changes like new pages, new functionality, or a changed business direction require a Major Revision Pack.",
   },
   {
-    q: "Do you only make websites?",
-    a: "No. The website is usually the visible part, but we also help with structure, copy, brand direction, contact setup, and the small details needed to make the business feel ready.",
+    q: "Do I get unlimited revisions or ongoing meetings?",
+    a: "No. We don't offer unlimited revisions, daily meetings, or open-ended consulting — that's what keeps the price and timeline predictable. Communication happens over email or portal.",
   },
   {
-    q: "Can you help if I only have an idea?",
-    a: "Yes. If you are not sure what you need, choose the “I don’t know what I want — help me do everything” option in the quote builder.",
+    q: "Do you handle marketing, leads, or SEO retainers?",
+    a: "No. We don't manage advertising, social media, or ongoing SEO, and we never guarantee rankings, leads, or revenue. Search Engine Ready setup — page titles, meta descriptions, sitemap, clean URLs, indexing, and analytics — is included in every launch.",
   },
   {
-    q: "Do you handle marketing or leads?",
-    a: "We do not promise leads or run performance marketing as a core service. We help you create the online presence and launch assets needed to look credible and start sharing your business. For specialized needs, we can refer you to partners.",
+    q: `What is the ${CARE_PLAN.label}?`,
+    a: `An optional monthly plan (${formatINR(CARE_PLAN.price)}${CARE_PLAN.cadence}) covering hosting, SSL, security, backups, monitoring, reasonable content updates, and technical support after launch.`,
   },
   {
-    q: "Can you connect WhatsApp or booking links?",
-    a: "Yes. We can add simple contact paths like WhatsApp buttons, email, forms, or booking links depending on what your business needs.",
+    q: "Who makes the design decisions?",
+    a: "We do. That's the point of a done-for-you launch — you don't need to art-direct every choice. You'll still review the finished site before it goes live.",
   },
   {
-    q: "Do you work with existing businesses?",
-    a: "Yes. We can help refresh, reposition, or rebuild an existing business presence so it looks clearer and more premium.",
+    q: "Can I add things later, like booking, payments, or a chatbot?",
+    a: "Yes. Booking, Payment Gateway, AI Chatbot, Brand Kit, extra landing pages, priority delivery, and multilingual support are all available as add-ons — before or after your initial launch.",
   },
 ];
 
